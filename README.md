@@ -27,21 +27,7 @@
 
 ## Установка и запуск
 
-Нужны Windows 10/11 и Python 3.10+.
-
-```bash
-pip install -r requirements.txt
-python season_overlay.py
-```
-
-Чтобы запускать без чёрного окна консоли, переименуй файл в `season_overlay.pyw` или запускай через `pythonw`.
-
-### Сборка в .exe
-
-```bash
-pip install pyinstaller
-pyinstaller --noconsole --onefile season_overlay.py
-```
+Просто установите exe и запускайте установка не требуется
 
 ## Как это устроено
 
@@ -71,11 +57,5 @@ MIT, см. `LICENSE`.
 
 ## English (short)
 
-A click-through overlay for the Windows desktop: snow piles up on the taskbar and on window edges, spring brings sleet that melts, summer has butterflies and fireflies, autumn has falling leaves, gusts of wind and acorns. Minimizes to the system tray.
-
-```bash
-pip install -r requirements.txt
-python season_overlay.py
-```
-
-Windows 10/11, Python 3.10+, PySide6.
+> [!NOTE]
+> **No installation required!** You don't need Python or any dependencies — simply download the standalone `.exe` from the [Releases](../../releases) page and launch it.
