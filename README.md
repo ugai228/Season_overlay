@@ -1,61 +1,61 @@
-# 🌨️ Season Overlay — сезонное настроение для рабочего стола Windows
+# 🌨️ Season Overlay
 
-Прозрачный слой поверх рабочего стола, через который проходят клики мыши. Снег ложится на панель задач и на окна, весной идёт дождь со снегом, летом летают бабочки и светлячки, осенью падают листья.
+**English** · [Русский](README.ru.md)
 
-> Это идея и демо, а не готовый продукт. Идеи и pull request-ы приветствуются.
+A transparent, click-through overlay for the Windows desktop. Snow piles up on the taskbar and on window edges, spring brings sleet that melts, summer has butterflies and fireflies, autumn has falling leaves, and New Year hangs blinking garlands on your windows.
 
+> This is an idea / demo rather than a finished product. Issues, ideas and pull requests are welcome.
 
-## Сезоны
+<!-- Add a screenshot or GIF here: ![demo](docs/demo.gif) -->
 
-| Сезон | Что происходит |
+## Seasons
+
+| Season | What happens |
 |---|---|
-| ❄️ Зима | Падает снег, оседает сугробами на панели задач и на верхних краях окон. Сугроб двигается вместе с окном, а там, где окно закрыто другим, снег не рисуется |
-| 🌧️ Весна | Дождь вперемешку с мокрым снегом. Снег тает и капает, дождь брызгает о края окон |
-| 🦋 Лето | Бабочки летают и садятся на окна, светлячки, пух одуванчиков. Экран не затемняется |
-| 🍂 Осень | Листья двух форм и разных цветов, порывы ветра, прыгающие желуди. Листья ложатся на окна и через несколько секунд слетают |
+| ❄️ Winter | Snow falls and settles into drifts on the taskbar and on the top edges of windows. Drifts move with the window; parts covered by other windows stay clean |
+| 🌧️ Spring | Rain mixed with sleet. Snow melts and drips, raindrops splash on window edges |
+| 🦋 Summer | Butterflies fly around and land on windows, fireflies, dandelion fluff. The screen is not tinted |
+| 🍂 Autumn | Leaves of two shapes and many colors, wind gusts, bouncing acorns. Leaves rest on windows and get blown off after a few seconds |
+| 🎄 New Year | Blinking garlands hang on the top edge of every window and the taskbar, light snow falls (selected automatically from Dec 20 to Jan 10 in auto mode) |
 
-## Возможности
+## Features
 
-- Переключение сезона в окне настроек или в меню трея, режим «сезон по дате»
-- Количество эффектов, ветер, частота кадров (20–60)
-- Оседание на окнах и панели задач (можно выключить)
-- Несколько мониторов
-- Автоматическое скрытие в играх и полноэкранном видео
-- При закрытии окна программа сворачивается в трей и продолжает работать
-- Автозапуск с Windows (сразу в трей)
-- Настройки хранятся в `%APPDATA%\SeasonOverlay\settings.json`
+- Switch the season in the settings window or from the tray menu, or let it follow the date
+- Rotate seasons automatically every 1 / 5 / 15 / 30 minutes (nice for demos)
+- Effects react to the mouse cursor: snow, fluff and fireflies move out of the way
+- Amount of effects, wind strength, frame rate (20-60 fps)
+- Settle on windows and the taskbar (can be turned off)
+- Multi-monitor support
+- Hides itself in games and fullscreen video
+- Interface language: Russian / English (follows the Windows language on first launch)
+- Closing the window minimizes the app to the tray; effects keep running
+- Start with Windows (straight to the tray)
+- Settings are stored in `%APPDATA%\SeasonOverlay\settings.json`
 
-## Установка и запуск
+## Install and run
+No installation required, just run the exe
 
-Просто установите exe и запускайте установка не требуется
+## How it works
 
-## Как это устроено
+- A frameless, transparent, always-on-top PySide6 window with the "transparent for input" flag, so mouse clicks pass through
+- Window positions come from `EnumWindows` and DWM frame bounds, so invisible window shadows are ignored and hidden or minimized windows are skipped
+- Every top edge has a height map for the snow drift: a flake that reaches it adds height and the drift spreads sideways a little
+- A separate 10 ms timer follows dragged windows so drifts, garlands and resting leaves move with them
+- Particles are simulated in plain Python, so on 4K or with many particles lower the frame rate or use only the primary monitor
 
-- Окно на PySide6 без рамки, прозрачное, всегда сверху, с флагом «пропускать ввод»
-- Положение окон берётся через `EnumWindows` и DWM, поэтому тени окон не учитываются, а скрытые и свёрнутые окна пропускаются
-- Для каждой верхней кромки хранится карта высоты сугроба. Снежинка, долетев до неё, добавляет высоту и немного растекается в стороны
-- Частицы рассчитываются на Python, поэтому при 4K и большом количестве лучше снизить частоту кадров или показывать только на основном мониторе
+## Known limitations
 
-## Известные ограничения
+- Windows only
+- Occlusion by other windows is computed from rectangles, not exact window shapes
+- On weak PCs with several 4K monitors the CPU load can be noticeable
 
-- Только Windows
-- Окно, закрытое другими окнами, определяется по прямоугольникам, а не по точной форме
-- На слабых компьютерах с несколькими 4K-мониторами может быть заметная нагрузка на процессор
+## Ideas
 
-## Идеи на будущее
+- Rainy season with puddles on the taskbar
+- Custom seasons from a config file
+- Sounds (wind, rain) with their own volume
+- Hotkey to toggle the effects
 
-- Новый год: гирлянды и ёлочные шары на краях окон
-- Сезон дождя с лужами на панели задач
-- Свои сезоны через файл настроек
-- Звуки (ветер, дождь) с отдельной громкостью
+## License
 
-## Лицензия
-
-MIT, см. `LICENSE`.
-
----
-
-## English (short)
-
-> [!NOTE]
-> **No installation required!** You don't need Python or any dependencies — simply download the standalone `.exe` from the [Releases](../../releases) page and launch it.
+MIT, see `LICENSE`.
